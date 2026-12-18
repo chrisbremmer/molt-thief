@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    artifact = json.loads((ROOT / "cabinet.json").read_bytes())["builds"][0]
+    artifact = next(b for b in json.loads((ROOT / "cabinet.json").read_bytes())["builds"] if b["version"] == "0.1.0")
     rom = (ROOT / artifact["rom"]).read_bytes()
     if sha256(rom).hexdigest() != artifact["sha256"]:
         raise ValueError("Unexpected ROM")

@@ -25,7 +25,12 @@ def compiler():
 
 def main():
     manifest = json.loads((ROOT / "cabinet.json").read_bytes())
-    build = manifest["builds"][0]
+    sources = {"0.1.0": "main.c", "0.2.0": "combat.c", "0.3.0": "quest.c"}
+    for build in manifest["builds"]:
+        rebuild(build, sources[build["version"]])
+
+
+def rebuild(build, source):
     path = build["rom"]
     if not re.fullmatch(r"dist/development/[a-z0-9-]+\.gbc", path):
         raise SystemExit("Expected a development build")
@@ -35,7 +40,9 @@ def main():
     target.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as d:
         temp = Path(d)
-        shutil.copyfile(ROOT / "src/main.c", temp / "main.c")
+        shutil.copyfile(ROOT / "src" / source, temp / "main.c")
+        if source == "quest.c":
+            shutil.copyfile(ROOT / "src/combat.c", temp / "combat.c")
         subprocess.run([compiler(), "-Wm-yC", "-Wm-ynJAM", "-o", "candidate.gbc", "main.c"],
                        cwd=d, check=True, timeout=60)
         data = (temp / "candidate.gbc").read_bytes()

@@ -48,19 +48,13 @@ def publish(args):
     previous = manifest.get("builds", [])
     name = f"dist/{manifest['id']}-v{version}{suffix}"
     if args.channel == "development":
-        # Use two slots below the scanner's loose-ROM directory. Only the
-        # manifest rename makes a new development artifact visible.
-        slots = [f"dist/development/{manifest['id']}-{letter}{suffix}" for letter in "ab"]
-        active = [old for old in previous if old["rom"].lower() in slots]
-        if len(active) > 1 or any(old.get("channel") != "development" for old in active):
-            raise SystemExit("Only one rolling development slot may be declared.")
+        if not re.fullmatch(r"[0-9]+(?:[.][0-9]+){2}", version) or not args.commit:
+            raise SystemExit("Development builds require a numeric version and source revision.")
         if (ROOT / "dist/development").is_symlink():
             raise SystemExit("Refusing a symbolic link.")
-        if active and active[0]["rom"].lower() == slots[0]:
-            name = slots[1]
-        else:
-            name = slots[0]
-        previous = [old for old in previous if old not in active]
+        name = f"dist/development/{manifest['id']}-v{version}{suffix}"
+        if any(old["version"] == version for old in previous):
+            raise SystemExit("Version already recorded")
     new = dict(rom=name, version=version, channel=args.channel, tests=args.tests, sha256=digest)
     if args.commit:
         new["commit"] = args.commit
@@ -69,7 +63,7 @@ def publish(args):
     path = ROOT / name
     if path.is_symlink():
         raise SystemExit("Refusing a symbolic link.")
-    if args.channel != "development" and path.exists() and path.read_bytes() != blob:
+    if path.exists() and path.read_bytes() != blob:
         raise SystemExit("A released artifact is immutable. Bump its version.")
     manifest["builds"] = [new] + [old for old in previous if old["rom"] != name]
     if args.channel == "stable":
