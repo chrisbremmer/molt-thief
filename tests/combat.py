@@ -13,11 +13,12 @@ slug = "combat"
 
 
 class Run:
-    def __init__(self, rom, offset=0):
+    def __init__(self, rom, offset=0, shift=0):
         self.gb = PyBoy(BytesIO(rom), window="null", sound_emulated=True, log_level="ERROR")
         self.gb.set_emulation_speed(0)
         self.keys = set()
         self.frames = 0
+        self.shift = shift
         self.offset = offset
         self.quiet = False
         self.play("", 120)
@@ -27,7 +28,7 @@ class Run:
                        t=0xf3, stun=0xf9, flash=0xfa, caught=0xfb, shell=0xfc,
                        hits=0x107, active=0x10b, aim=0x10d,
                        room=0x10f+self.offset, hp=0x110+self.offset)[name]
-        return self.gb.memory[0xc000+address]
+        return self.gb.memory[0xc000+address+self.shift]
 
     def play(self, buttons="", frames=2):
         keys = set(buttons.split())

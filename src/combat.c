@@ -38,6 +38,12 @@ void title(void){
  if(!room){a[7]='P';a[8]='O';a[9]='R';a[10]='T';}
  if(room==2){a[7]='H';a[8]='O';a[9]='O';a[10]='K';}
  if(room==3){a[7]='T';a[8]='O';a[9]='M';a[10]='B';}
+#ifdef TIDE
+ if(room>=4){
+ const char *place=room==4?"QUAY":room==5?"MILL":"WELL";
+ for(j=0;j<4;j++)a[7+j]=place[j];
+ }
+#endif
  line(0,a);
 }
 void obj(byte t,byte a,byte b,byte p,byte f){
@@ -108,6 +114,10 @@ byte crosses(byte j){
  int side=u*dy-v*dx;
  byte width=gear?11:8;
  byte span=dist(x,sx)>dist(y,sy)?dist(x,sx):dist(y,sy);
+#ifdef TIDE
+ // Give the first diagonal a few more steps before the far wing drops out.
+ if(room==1&&!gear)width=10;
+#endif
  if(!span||u*dx+v*dy<0||u*dx+v*dy>dx*dx+dy*dy)return 0;
  return (side<0?-side:side)<=(int)width*span;
 }
@@ -135,6 +145,9 @@ void fight(void){
  if(room==3&&!(boss&1)){boss|=1;enter(3);line(1," QUEEN LAST LANCE");return;}
  if(room==1&&gear)boss|=4;
  if(room==2&&!gear)silk=1;
+#ifdef TIDE
+ if(room==6){bell=1;enter(6);ping(1960);return;}
+#endif
  if(room>clear)clear=room;
  enter(room);ping(1960);
  }else wave();
@@ -154,6 +167,9 @@ void fight(void){
  }
  if(time<34){cy=y;cx=16+(time>>3);}
  if(time==34){lockY=cy;ping(1790);hint(turn?"LOCK!  B + DOWN":"LOCK!  B + UP");line(17,"LEAVE SHELL IN GOLD");}
+#ifdef TIDE
+ if(room==6&&time==34)hint("DIVE!  B + UP");
+#endif
  if(time==49){noise(0x24);hint("DODGE THE LANCE!");}
  if(time>=49&&cx<140){
  cx+=4;
@@ -162,6 +178,9 @@ void fight(void){
  }
  }
  if(turn&&cx>=140&&cy>32&&time<95)cy-=3;
+#ifdef TIDE
+ if(room==6&&cx>=140&&cy<112&&time<95)cy+=3;
+#endif
  if(caught){sx=cx;sy=cy;}
  for(j=0;j<2;j++){
  if(time<51){
@@ -171,6 +190,9 @@ void fight(void){
  else{
  // Split wings anchor to the original lock. The Queen reverses the fan.
  byte target=turn?(j?lockY-20:lockY+19):room==3?(j?lockY-7:lockY-29):(j?lockY-11:lockY-1);
+#ifdef TIDE
+ if(room==6)target=j?lockY+20:lockY-19;
+#endif
  if(target<28)target=28;
  if(target>116)target=116;
  my[j]=walk(walk(my[j],target),target);
