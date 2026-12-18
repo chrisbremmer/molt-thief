@@ -32,7 +32,7 @@ def main():
 
 def rebuild(build, source):
     path = build["rom"]
-    if not re.fullmatch(r"dist/development/[a-z0-9-]+\.gbc", path):
+    if not re.fullmatch(r"dist/development/[a-z0-9-]+(?:[.][0-9]+)*\.gbc", path):
         raise SystemExit("Expected a development build")
     target = ROOT / path
     if target.resolve() != target or target.is_symlink():

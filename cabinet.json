@@ -16,6 +16,14 @@
   ],
   "builds": [
     {
+      "rom": "dist/development/jam-molt-thief-fa7b7eb3-v0.2.0.gbc",
+      "version": "0.2.0",
+      "channel": "development",
+      "tests": "PyBoy cold boots, matched strategies across Reed, Hook, both Queen phases and retry, wounded healing and RGB checkpoints.",
+      "sha256": "63ec544dde6e5e20c961937a1673d4ccd2d18b799d33bafe0eccc563d5e9c169",
+      "commit": "0ae03f3aeb1ce007c94f2f24b3a4ca2ccf4bc4fa"
+    },
+    {
       "rom": "dist/development/jam-molt-thief-fa7b7eb3-a.gbc",
       "sha256": "fa7b7eb346668c87386b59e7ec7d93848395b71497899714f0389715e91d079e",
       "version": "0.1.0",
@@ -36,7 +44,7 @@
     "A, B or Start retries after defeat."
   ],
   "instructions": "Free the reeds, steal hook silk for Ora in the western port, then beat the Silk Queen twice in the eastern tomb and bring the sun home.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "screenshots": [
     "cabinet/screenshots/01.png",
     "cabinet/screenshots/02.png",
