@@ -6,5 +6,6 @@ all:
 check: all
 	"$(PYTHON)" tests/replay.py
 	"$(PYTHON)" tests/combat.py
+	"$(PYTHON)" tests/quest.py
 validate: all
 	"$(PYTHON)" tools/check.py --strict

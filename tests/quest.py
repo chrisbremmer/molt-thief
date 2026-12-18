@@ -70,3 +70,5 @@ try:
     print("Fog bell to dawn",g.frames)
 finally:
     g.close()
+
+combat.verify(data, shift=4)

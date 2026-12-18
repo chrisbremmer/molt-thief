@@ -29,3 +29,13 @@ Run the following from a fresh checkout. The build verifies the exact ROM digest
 The source and original gameplay captures live here. Compiled ROMs and saves stay local. To use [The Cabinet](https://github.com/chrisbremmer/the-cabinet), build once and add the project folder to its watched folders. To check the manifest, set CABINET_VALIDATOR to the trusted cabinet-validate executable and run make validate.
 
 [Verification](TESTING.md) · [Development status](STATUS.md) · [Changes](CHANGELOG.md)
+
+## Bell Quay · 0.3.0
+
+![Gold lock](cabinet/combat/lock.png) ![Triple preview](cabinet/combat/seam.png) ![Triple hit](cabinet/combat/cut.png)
+
+The three combat frames above are from 0.2.0. Follow the chevrons to see the incoming lane. Hold a direction and tap B at gold. When the shell rides away, adjust the dotted seam. Count the teal wings or read the predicted cut. Tap A before the plus marks drain. A double clears the pack. A triple also restores one missing heart.
+
+![Nim](cabinet/quest/quay.png) ![Salt Mill](cabinet/quest/mill.png) ![Dive Well](cabinet/quest/bell.png)
+
+For the optional northern route, collect the hidden heart at the top center of cleared Hook. Select returns to Ora. Forge with A, then walk north to Nim. Talk with A and head east. Shed on the mill's west square and walk past the bell before recalling. Dodge up in Dive Well. Carry the bell west twice, talk to Nim and take the east ferry to the Tomb. After both Queen phases return to Ora with Select and A. Progress is session only.

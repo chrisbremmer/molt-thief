@@ -93,7 +93,7 @@ class Run:
             self.until(lambda: self.t < 39 or not self.hp)
         self.until(lambda: not self.flash)
         self.play("", 6)
-        if not getattr(self, "quiet", False):
+        if not self.quiet:
             print(style, self.room, self.hits if style not in ("spam","evade") else 0,
               self.hp, self.frames-start-6, self.clear,self.boss)
 
@@ -101,16 +101,17 @@ class Run:
         self.gb.stop(save=False)
 
 
-def verify(rom):
+def verify(rom, shift=0):
     for style in ("aim","still"):
-        g = Run(rom)
+        g = Run(rom, shift=shift)
         g.fight("spam")
         g.fight(style)
         assert g.hp == (3 if style=="aim" else 2)
         g.close()
     for encounter in range(5):
+        print(("Reed","Hook","Queen I","Queen II","Retry")[encounter])
         for style in ("spam","evade","still","aim"):
-            g = Run(rom)
+            g = Run(rom, shift=shift)
             try:
                 if encounter == 4:
                     g.until(lambda: not g.hp, limit=1000)
@@ -124,7 +125,7 @@ def verify(rom):
                             g.east()
                 g.quiet = False
                 before = (g.clear,g.boss)
-                g.fight(style, encounter == 0 and style == "aim")
+                g.fight(style, not shift and encounter == 0 and style == "aim")
                 success = style in ("aim","still")
                 assert ((g.clear,g.boss) != before) == success
                 assert g.hp == (3 if success else 2)
