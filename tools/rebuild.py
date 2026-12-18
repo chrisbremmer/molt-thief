@@ -25,7 +25,7 @@ def compiler():
 
 def main():
     manifest = json.loads((ROOT / "cabinet.json").read_bytes())
-    sources = {"0.1.0": "main.c", "0.2.0": "combat.c", "0.3.0": "quest.c"}
+    sources = {"0.1.0": "main.c", "0.2.0": "combat.c", "0.3.0": "quest.c", "0.4.0": "chime.c"}
     for build in manifest["builds"]:
         rebuild(build, sources[build["version"]])
 
@@ -41,7 +41,9 @@ def rebuild(build, source):
     with tempfile.TemporaryDirectory() as d:
         temp = Path(d)
         shutil.copyfile(ROOT / "src" / source, temp / "main.c")
-        if source == "quest.c":
+        if source == "chime.c":
+            shutil.copyfile(ROOT / "src/quest.c", temp / "quest.c")
+        if source in ("quest.c", "chime.c"):
             shutil.copyfile(ROOT / "src/combat.c", temp / "combat.c")
         subprocess.run([compiler(), "-Wm-yC", "-Wm-ynJAM", "-o", "candidate.gbc", "main.c"],
                        cwd=d, check=True, timeout=60)

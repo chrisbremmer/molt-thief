@@ -61,10 +61,23 @@ void tide_enter(void);
 byte tide_step(void);
 void tide_paint(void);
 #endif
+#ifdef CHIME
+byte finale(void){return room==3&&(boss&1);}
+#endif
 void wave(void){
+#ifdef CHIME
+ last=0;
+#endif
  miss=aim=time=stun=flash=caught=shell=cool=msg=hits=dead[0]=dead[1]=0;
  cx=16;cy=y;mx[0]=65;mx[1]=130;my[0]=30;my[1]=114;
  line(17,"WAIT FOR GOLD LOCK");
+ #ifdef CHIME
+ if(finale()){
+ hint("B UP THEN MOVE LEFT");
+ line(17,ferry?"RING BELL AND WING":"WINGS FLY WEST");
+ return;
+ }
+#endif
  hint(barb()?"BARB UP  DODGE DOWN":room==3?"FAN DOWN  DODGE UP":"LURE THE RED LANCE");
 }
 void enter(byte n){
@@ -109,10 +122,19 @@ void hurt(void){
  else hint("HIT!  STEP OFF LINE");
 }
 // Cross product against the finite return segment, in screen pixels.
+#ifdef CHIME
+byte intersects(byte px,byte py,byte width){
+#else
 byte crosses(byte j){
+#endif
+#ifdef CHIME
+ int dx=(int)x-sx,dy=(int)y-sy,u=(int)px-sx,v=(int)py-sy;
+ int side=u*dy-v*dx;
+#else
  int dx=(int)x-sx,dy=(int)y-sy,u=(int)mx[j]-sx,v=(int)my[j]-sy;
  int side=u*dy-v*dx;
  byte width=gear?11:8;
+#endif
  byte span=dist(x,sx)>dist(y,sy)?dist(x,sx):dist(y,sy);
 #ifdef TIDE
  // Give the first diagonal a few more steps before the far wing drops out.
@@ -121,8 +143,20 @@ byte crosses(byte j){
  if(!span||u*dx+v*dy<0||u*dx+v*dy>dx*dx+dy*dy)return 0;
  return (side<0?-side:side)<=(int)width*span;
 }
+#ifdef CHIME
+byte crosses(byte j){return intersects(mx[j],my[j],gear?11:8);}
+byte offBell(void){return ferry&&finale()&&!intersects(52,36,8);}
+#endif
 void preview(void){
  byte n=1+crosses(0)+crosses(1);
+#ifdef CHIME
+ if(offBell()){
+ if(aim!=4)hint(x>52?"MOVE LEFT OF BELL":"MOVE UP TO BELL");
+ aim=4;
+ return;
+ }
+ if(finale()&&n==1){hint(x>76?"MOVE LEFT TO WINGS":"ALIGN WITH WINGS");aim=1;return;}
+#endif
  if(n!=aim){
  aim=n;
  hint(n==3?"A TRIPLE  +1 HEART":n==2?"A DOUBLE  SAFE CUT":gear&&room!=3?"A RAZOR FINISH":y>my[0]?"MOVE UP TO CROSS":"MOVE DOWN TO CROSS");
@@ -131,14 +165,30 @@ void preview(void){
 void cut(void){
  dead[0]=crosses(0);dead[1]=crosses(1);
  hits=dead[0]+dead[1];
- hits++;flash=10;noise(0x14);ping(1700+hits*85);
+ hits++;
+#ifdef CHIME
+ if(hits==3){
+ flash=12;noise(0x24);ping(1560);
+ hint("TRIPLE!  SILK BLOOM");
+ line(17,hp<maxhp?"HEART RESTORED +1":"THREE IN ONE CUT!");
+ return;
+ }
+#endif
+ flash=10;noise(0x14);ping(1700+hits*85);
  hint(hits==3?"TRIPLE!  SILK BLOOM":hits==2?"DOUBLE!  TORN WING":gear&&room!=3?"RAZOR FINISH!":"SINGLE!  PACK LIVES");
  line(17,(hits>=2||(gear&&room!=3))?"SEAM RIPPED OPEN":"CROSS MOTHS TO WIN");
 }
 void fight(void){
  byte j,turn=barb();
  if(flash){
- if(flash==7)ping(1880);if(flash==4)ping(1980);
+#ifdef CHIME
+ if(hits==3){
+ if(flash==10)ping(1750);
+ if(flash==7)ping(1870);
+ if(flash==4)ping(1960);
+ }else
+#endif
+ {if(flash==7)ping(1880);if(flash==4)ping(1980);}
  if(!--flash){
  if(hits>=2||(gear&&room!=3)){
  if(hits==3&&hp<maxhp)hp++;
@@ -170,11 +220,17 @@ void fight(void){
 #ifdef TIDE
  if(room==6&&time==34)hint("DIVE!  B + UP");
 #endif
+#ifdef CHIME
+ if(time==49&&finale())line(17,ferry?"BELL WEST  MOVE LEFT":"FOLLOW WINGS LEFT");
+#endif
  if(time==49){noise(0x24);hint("DODGE THE LANCE!");}
  if(time>=49&&cx<140){
  cx+=4;
  if(!caught&&shell&&dist(cx,sx)<9&&dist(cy,sy)<10){
  caught=1;ping(1890);hint(turn?"HOOK BENDS UP!":"HOOKED! ALIGN CUT");line(17,"WAIT FOR A CUE");
+#ifdef CHIME
+ if(finale())line(17,ferry?"LEFT THROUGH BELL":"AIM LEFT OF WINGS");
+#endif
  }
  }
  if(turn&&cx>=140&&cy>32&&time<95)cy-=3;
@@ -193,10 +249,20 @@ void fight(void){
 #ifdef TIDE
  if(room==6)target=j?lockY+20:lockY-19;
 #endif
+#ifdef CHIME
+ if(finale()){
+ target=j?55:46;
+ mx[j]=walk(walk(mx[j],j?76:66),j?76:66);
+ }
+#endif
  if(target<28)target=28;
  if(target>116)target=116;
  my[j]=walk(walk(my[j],target),target);
  }
+#ifdef CHIME
+ // A hooked Queen tethers her wings, safe to pass during the sweep.
+ if(finale()&&caught&&time>=75)continue;
+#endif
  if(dist(x,mx[j])<10&&dist(y,my[j])<10)hurt();
  }
  if(dist(x,cx)<14&&dist(y,cy)<13)hurt();
@@ -208,8 +274,22 @@ void fight(void){
  if(time==123||time==131)ping(1510);
  }
  if(tap&J_A){
+#ifdef CHIME
+ if(caught&&time>=95){
+ if(!offBell()){cut();return;}
+ // Renew once per cast. Later misses still advance the clock.
+ if(!last){time=95;last=1;line(17,"RETRY A   ++++++++++");}
+ hint(x>52?"MISS! LEFT OF BELL":"MISS! UP TO BELL");
+ ping(950);
+ }else if(shell){
+ ping(820);noise(0x31);cool=12;line(17,"EARLY! TAP A AGAIN");
+ }else{
+ ping(600);cool=12;line(17,"B SHEDS YOUR SHELL");
+ }
+#else
  if(caught&&time>=95){cut();return;}
  ping(600);cool=12;line(17,shell?"WAIT FOR A CUE":"B SHEDS YOUR SHELL");
+#endif
  }
  if(time==81&&!caught)hint(!shell?"NO SHELL  B AT LOCK":sy<lockY?"SHELL ABOVE LANE":sy>lockY?"SHELL BELOW LANE":"SHED EARLIER");
  if(++time>=135){
@@ -257,6 +337,15 @@ void paint(void){
  obj(flash?5:2,cx,cy,flash?4:time>=34&&time<49?2:1,0);
  if(room==3)obj(7,cx,cy-12,2,0);
  for(j=0;j<2;j++)obj(flash&&dead[j]?5:3,mx[j],my[j]+(flash?0:(frame&4)>>1),dead[j]?4:caught&&time>=95&&crosses(j)?0:3,0);
+#ifdef CHIME
+
+ if(cool&&shell&&time<95)mark(x,y>42?y-14:y+16,36);
+ if(flash&&hits==3){
+ byte radius=22-flash;
+ mark(x-radius,y,52);mark(x+radius,y,52);
+ mark(x,y-radius,52);mark(x,y+radius,52);
+ }
+#endif
  if(shell&&!caught)obj(1,sx,sy,0,0);
  if(caught)obj(1,sx-5,sy<55?sy+15:sy-15,2,0);
  if(caught){
@@ -276,6 +365,12 @@ void paint(void){
  }
 #ifdef TIDE
  tide_paint();
+#endif
+#ifdef CHIME
+ if(active&&finale()&&ferry){
+ mark(52,36,55);
+ mark(52,26,!caught||offBell()?((frame&4)?38:37):52);
+ }
 #endif
  for(iid=iid;iid<40;iid++)move_sprite(iid,0,0);
 }
