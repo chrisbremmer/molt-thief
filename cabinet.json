@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "jam-molt-thief-fa7b7eb3",
+  "title": "Molt Thief",
+  "platform": "gbc",
+  "status": "development",
+  "supportedHardware": [
+    "Game Boy Color",
+    "ModRetro Chromatic"
+  ],
+  "changelog": "CHANGELOG.md",
+  "documents": [
+    "README.md",
+    "TESTING.md",
+    "STATUS.md"
+  ],
+  "builds": [
+    {
+      "rom": "dist/development/jam-molt-thief-fa7b7eb3-a.gbc",
+      "sha256": "fa7b7eb346668c87386b59e7ec7d93848395b71497899714f0389715e91d079e",
+      "version": "0.1.0",
+      "channel": "development",
+      "tests": "Verified matching GBDK builds and controller replays in PyBoy and the Cabinet core."
+    }
+  ],
+  "genre": [
+    "Top-down action adventure"
+  ],
+  "description": "Let a lance spear your empty skin. Pull it through the wings for a double or a healing triple. A barbed lance turns north, so aim from below.",
+  "controls": [
+    "D-pad moves and aims the dotted return seam.",
+    "B at gold lock sheds your shell and hops in the held direction. Step off the charge lane.",
+    "Tap A on the cut cue to reel through at least one wing. A also talks to Ora.",
+    "Walk east through cleared rooms. Search north in Hook for health.",
+    "Select returns to port. Forge the razor with A to win ordinary fights with singles.",
+    "A, B or Start retries after defeat."
+  ],
+  "instructions": "Free the reeds, steal hook silk for Ora in the western port, then beat the Silk Queen twice in the eastern tomb and bring the sun home.",
+  "version": "0.1.0",
+  "screenshots": [
+    "cabinet/screenshots/01.png",
+    "cabinet/screenshots/02.png",
+    "cabinet/screenshots/03.png",
+    "cabinet/screenshots/04.png",
+    "cabinet/screenshots/05.png"
+  ],
+  "repository": "https://github.com/chrisbremmer/molt-thief",
+  "tags": [
+    "Game jam"
+  ],
+  "cover": "cabinet/cover.png"
+}
