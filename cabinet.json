@@ -16,6 +16,14 @@
   ],
   "builds": [
     {
+      "rom": "dist/development/jam-molt-thief-fa7b7eb3-v0.4.0.gbc",
+      "version": "0.4.0",
+      "channel": "development",
+      "tests": "PyBoy cold boots and RGB checkpoints for early correction, triple healing, Hook, retry, upgrades, Queen bell recovery and both dawn endings.",
+      "sha256": "550113911846b27647bf828c95fd3a9755c671a0dfaafc4f8a208aa0d4ebfbe0",
+      "commit": "475f1eb9064f1b5de4933aa612e61cf2acd54360"
+    },
+    {
       "rom": "dist/development/jam-molt-thief-fa7b7eb3-v0.3.0.gbc",
       "version": "0.3.0",
       "channel": "development",
@@ -51,13 +59,14 @@
     "Select returns to port. Forge the razor with A to win ordinary fights with singles.",
     "A, B or Start retries after defeat."
   ],
-  "instructions": "Free the reeds, steal hook silk for Ora in the western port, then beat the Silk Queen twice in the eastern tomb and bring the sun home. In 0.3.0, find the heart north in Hook and forge the razor. Go north from port to Nim. Shed on the mill square and reel across the bell to open Dive Well.",
-  "version": "0.3.0",
+  "instructions": "Free the reeds, steal hook silk for Ora in the western port, then beat the Silk Queen twice in the eastern tomb and bring the sun home. From 0.3.0, find the heart north in Hook and forge the razor. Go north from port to Nim. Shed on the mill square and reel across the bell to open Dive Well. In 0.4.0 follow the last wings west. After the ferry, cross the bell too.",
+  "version": "0.4.0",
   "screenshots": [
-    "cabinet/quest/quay.png",
-    "cabinet/quest/mill.png",
-    "cabinet/quest/bell.png",
-    "cabinet/quest/dawn.png"
+    "cabinet/chime/early.png",
+    "cabinet/chime/bloom.png",
+    "cabinet/chime/west.png",
+    "cabinet/chime/aligned.png",
+    "cabinet/chime/fog.png"
   ],
   "repository": "https://github.com/chrisbremmer/molt-thief",
   "tags": [

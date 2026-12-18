@@ -39,3 +39,11 @@ The three combat frames above are from 0.2.0. Follow the chevrons to see the inc
 ![Nim](cabinet/quest/quay.png) ![Salt Mill](cabinet/quest/mill.png) ![Dive Well](cabinet/quest/bell.png)
 
 For the optional northern route, collect the hidden heart at the top center of cleared Hook. Select returns to Ora. Forge with A, then walk north to Nim. Talk with A and head east. Shed on the mill's west square and walk past the bell before recalling. Dodge up in Dive Well. Carry the bell west twice, talk to Nim and take the east ferry to the Tomb. After both Queen phases return to Ora with Select and A. Progress is session only.
+
+## Westward wings · 0.4.0
+
+![Early A](cabinet/chime/early.png) ![Silk bloom](cabinet/chime/bloom.png) ![Bell alignment](cabinet/chime/aligned.png)
+
+If you see EARLY, release A and tap it again when the cut bar appears. You can still move and aim. A triple heals one heart if wounded.
+
+In the Queen's last phase, shed upward and move west as the wings sweep across. Once the Queen has your shell, you can pass through the sweeping wings. If you came by ferry, move to the left of the bell and line up the dots through it and a wing. The first missed bell renews the timer once per shell. Reposition and tap A again.

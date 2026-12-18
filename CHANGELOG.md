@@ -1,3 +1,7 @@
+# 0.4.0 · Westward wings
+
+Early recalls sound a warning and leave the shell live. Healing triples have a longer hit flash and rising notes. Follow the Queen’s final sweep west. The ferry brings Nim’s bell into the fight, with one renewed window per cast if you miss.
+
 # 0.3.0 · Fog bell
 
 Added Bell Quay, the Salt Mill recall puzzle, Dive Well, Nim's ferry and a changed dawn scene. Widened the first diagonal triple.

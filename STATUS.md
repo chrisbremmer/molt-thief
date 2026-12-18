@@ -1,10 +1,10 @@
 # Molt Thief development handoff
 
-0.3.0 is the current playable chapter. All three local development builds fit 32 KiB, boot without battery data and remain selectable by digest. Progress lasts until power off. No hardware verification. See TESTING.md for evidence and gaps.
+0.4.0 is the current playable chapter. All four local development builds fit 32 KiB, boot without battery data and remain selectable by digest. Progress lasts until power off. No hardware verification. See TESTING.md for evidence and gaps.
 
 ## Playable today
 
-0.1.0 is preserved from f2bb6afacb0ed31f482d8c82fca8f80dc2726b3e. The first build entry from that revision and its original path are retained. The 0.2.0 combat study and 0.3.0 quest have their own source revisions in cabinet.json. Each new version needs its own source mapping in tools/rebuild.py and cold replay before local registration. The original main.c is frozen. quest.c includes combat.c with TIDE enabled. Keep historical inputs reproducible when extending either file.
+0.1.0 is preserved from f2bb6afacb0ed31f482d8c82fca8f80dc2726b3e. The first build entry from that revision and its original path are retained. The 0.2.0 combat study, 0.3.0 quest and 0.4.0 Queen revision have their own source revisions in cabinet.json. Each new version needs its own source mapping in tools/rebuild.py and cold replay before local registration. The original main.c is frozen. quest.c includes combat.c with TIDE enabled. chime.c enables the CHIME combat rules around that same quest. Keep historical inputs reproducible when extending either file.
 
 ## Adventure plan
 
